@@ -1,31 +1,28 @@
 package hospital;
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 /**
  *
  * @author User
+ * Mahmuda Khatun
  */
 import java.sql.*;
 import java.util.Scanner;
 
 public class HospitalAppoinment {
 
-    private static final String url = "jdbc:mysql://localhost:3306/hospital";
-    private static final String username = "root";
-    private static final String password = "1234";
+    private static final String URL = "jdbc:mysql://localhost:3306/hospital";
+    private static final String USER_NAME = "root";
+    private static final String PASSWORD = "1234";
 
     public static void main(String[] args) {
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+//        try {
+//            Class.forName("com.mysql.cj.jdbc.Driver");
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
         Scanner scanner = new Scanner(System.in);
         try {
-            Connection connection = DriverManager.getConnection(url, username, password);
+            Connection connection = DriverManager.getConnection(URL, USER_NAME, PASSWORD);
             Patient patient = new Patient(connection, scanner);
             Doctor doctor = new Doctor(connection, scanner);
             while (true) {
